@@ -10,27 +10,18 @@ import { CiMenuKebab, CiViewList } from "react-icons/ci";
 // import { MdOutlineEdit } from "react-icons/md";
 import { MdOutlineDeleteOutline } from "react-icons/md";
 import { IoCloseSharp } from "react-icons/io5";
-
-type Task = {
-  id: string;
-  title: string;
-  description: string | null;
-  priority: "high" | "medium" | "low";
-  status: "todo" | "in-progress" | "completed";
-  due_date: string | null;
-  created_at: string;
-};
+import { TaskType } from "@/types/Types";
 
 type TaskItemProps = {
-  userTasks: Task[];
+  userTasks: TaskType[];
   deleteTask: (id: string) => void;
   completeTask: (id: string, status: string) => void;
-  handleViewTask: (task: Task) => void;
+  handleViewTask: (task: TaskType) => void;
   isCompleted: boolean;
-  taskToDelete: Task | null;
-  setTaskToDelete: (task: Task | null) => void;
+  taskToDelete: TaskType | null;
+  setTaskToDelete: (task: TaskType | null) => void;
   loadingDelete: boolean;
-  // formatDueDate: (date: string | null) => string;
+  filteredTasks: TaskType[];
 };
 
 function TaskItem({
@@ -41,7 +32,7 @@ function TaskItem({
   taskToDelete,
   setTaskToDelete,
   loadingDelete,
-  // formatDueDate,
+  // filteredTasks,
 }: TaskItemProps) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 

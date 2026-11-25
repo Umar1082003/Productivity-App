@@ -3,29 +3,22 @@
 import TaskItem from "./TaskItem";
 import Pagenation from "./Pagenation";
 
-type Task = {
-  id: string;
-  title: string;
-  description: string | null;
-  priority: "high" | "medium" | "low";
-  status: "todo" | "in-progress" | "completed";
-  due_date: string | null;
-  created_at: string;
-};
+import { TaskType } from "@/types/Types";
 
 type TaskListProps = {
-  userTasks: Task[];
+  userTasks: TaskType[];
   deleteTask: (id: string) => void;
   completeTask: (id: string, status: string) => void;
   isCompleted: boolean;
-  handleViewTask: (task: Task) => void;
+  handleViewTask: (task: TaskType) => void;
   setOpenViewTask: (isOpen: boolean) => void;
   openViewTask: boolean;
-  taskToDelete: Task | null;
-  setTaskToDelete: (task: Task | null) => void;
+  taskToDelete: TaskType | null;
+  setTaskToDelete: (task: TaskType | null) => void;
   loadingTasks: boolean;
   loadingDelete: boolean;
   formatDueDate: (date: string | null) => string;
+  filteredTasks: TaskType[];
 };
 
 export default function TaskList({
@@ -38,6 +31,7 @@ export default function TaskList({
   setTaskToDelete,
   loadingTasks,
   loadingDelete,
+  filteredTasks,
 }: TaskListProps) {
 
   return (
@@ -90,6 +84,7 @@ export default function TaskList({
               taskToDelete={taskToDelete}
               setTaskToDelete={setTaskToDelete}
               loadingDelete={loadingDelete}
+              filteredTasks={filteredTasks}
             />
           </div>
         )}

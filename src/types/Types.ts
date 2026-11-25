@@ -8,6 +8,33 @@ export type TaskType = {
     created_at: string;
   };
 
+export type Subtask = {
+  id: string;
+  task_id: string;
+  title: string;
+  completed: boolean;
+  created_at: string;
+};
+
+export type TaskTab =
+| "all"
+| "today"
+| "upcoming"
+| "completed"
+| "overdue";
+
+export type SortOption =
+| "due-asc"
+| "due-desc"
+| "priority-desc"
+| "priority-asc"
+| "created-desc"
+| "created-asc"
+| "title-asc"
+| "title-desc"; 
+
+export type TaskView = "list" | "board";
+
 export type ActiveFocusSession = {
     id: string;
     task_id: string;

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 // types
-import { TaskType, ActiveFocusSession } from "@/types/TaskType";
+import { TaskType, ActiveFocusSession } from "@/types/Types";
 // shadn ui
 // import { Button } from "@/components/ui/button";
 import { supabase } from "@/lib/supabase";

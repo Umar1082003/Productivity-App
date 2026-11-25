@@ -8,7 +8,7 @@ import { supabase } from "@/lib/supabase";
 
 import Link from "next/link";
 
-import { FocusSession } from "@/types/TaskType";
+import { FocusSession } from "@/types/Types";
 
 import SideBar from "@/components/SideBar";
 

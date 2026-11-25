@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { IoIosArrowDown, IoMdNotificationsOutline } from "react-icons/io";
 import SideBar from "@/components/SideBar";
 
-import { FocusSession, TaskType } from "@/types/TaskType";
+import { FocusSession, TaskType } from "@/types/Types";
 import FocusDropdown from "@/components/FocusDropdown";
 import FocusTimer from "@/components/focus/FocusTimer";
 
@@ -194,7 +194,9 @@ function FocusPage() {
           )}
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-slate-100 mt-4">Analysis:</h2>
+          <h2 className="text-xl font-semibold text-slate-100 mt-4">
+            Analysis:
+          </h2>
           <div className="mt-6 min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
             <h2 className="text-lg font-semibold text-white">
               Focus Sessions History
